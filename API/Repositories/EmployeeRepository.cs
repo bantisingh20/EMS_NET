@@ -153,10 +153,26 @@ namespace API.Repositories
 
         public async Task<bool> DeleteAsync(int id)
         {
-            using var conn = _context.CreateConnection(); 
-            var rows = await conn.ExecuteAsync(
-                "UPDATE Employees SET IsActive = 0 WHERE Id = @Id", new { Id = id });
-            return rows > 0;
+            using var conn = _context.CreateConnection();
+            using var transaction = conn.BeginTransaction();
+
+            try
+            {
+                var rows = await conn.ExecuteAsync(
+                    @"UPDATE Employees  SET IsActive = 0  WHERE Id = @Id;
+
+              UPDATE Users  SET IsActive = 0  WHERE EmployeeId = @Id;",
+                    new { Id = id },
+                    transaction);
+
+                transaction.Commit();
+                return rows > 0;
+            }
+            catch
+            {
+                transaction.Rollback();
+                throw;
+            }
         }
 
         public async Task<bool> EmailExistsAsync(string email, int? excludeId = null)

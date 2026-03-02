@@ -24,7 +24,7 @@ namespace API.Data
                 Id INT IDENTITY(1,1) PRIMARY KEY,
                 FirstName NVARCHAR(100) NOT NULL,
                 LastName NVARCHAR(100) NOT NULL,
-                Email NVARCHAR(150) UNIQUE NOT NULL,
+                Email NVARCHAR(150) NOT NULL,
                 Phone NVARCHAR(50),
                 Department NVARCHAR(100),
                 Position NVARCHAR(100),
@@ -45,8 +45,9 @@ namespace API.Data
             CREATE TABLE Users (
                 Id INT IDENTITY(1,1) PRIMARY KEY,
                 EmployeeId INT NOT NULL,
-                Username NVARCHAR(100) UNIQUE NOT NULL,
+                Username NVARCHAR(100) NOT NULL,
                 PasswordHash NVARCHAR(255) NOT NULL,
+                IsActive BIT DEFAULT 1,
                 CreatedAt DATETIME DEFAULT GETDATE(),
                 Role NVARCHAR(50),
                 FOREIGN KEY (EmployeeId) REFERENCES Employees(Id)
@@ -64,9 +65,9 @@ namespace API.Data
             {
                 connection.Execute(@"
                 INSERT INTO Employees
-                (FirstName, LastName, Email, Phone, Department, Position, HireDate, IsActive, CreatedAt, UpdatedAt)
+                (EmployeeCode, FirstName, LastName, Email, Phone, Department, Position, HireDate, IsActive, CreatedAt, UpdatedAt)
                 VALUES
-                (@FirstName, @LastName, @Email, @Phone, @Department, @Position, @HireDate, 1, GETDATE(), GETDATE())",
+                (@EmployeeCode, @FirstName, @LastName, @Email, @Phone, @Department, @Position, @HireDate, 1, GETDATE(), GETDATE())",
                     new
                     {
                         EmployeeCode = "E01",
