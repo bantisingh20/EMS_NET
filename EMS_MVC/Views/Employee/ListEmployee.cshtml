@@ -1,0 +1,135 @@
+﻿@model List<EMS_MVC.Models.EmployeeViewModel>
+
+@{
+    ViewData["Title"] = "Employees";
+    var userRole = Context.Session.GetString("UserRole");
+    var EmployeeId = int.Parse(Context.Session.GetString("EmployeeId"));
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Employees</h4>
+
+    @if (userRole.ToLower() == "admin" || userRole.ToLower() == "superadmin" )
+    {
+        <a href="/Employee/CreateEmployee" class="btn btn-primary btn-sm">
+            <i class="fas fa-plus me-1"></i> Add Employee
+        </a>
+    }
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Position</th>
+                        <th>Hire Date</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-4 text-muted">
+                                No employees found.
+                            </td>
+                        </tr>
+                    }
+
+                    @{
+                        int serialNo = 1;
+                    }
+
+                    @foreach (var emp in Model)
+                    {
+                        <tr>
+                            <td>@serialNo</td>
+
+                            <td>@emp.FullName</td>
+
+                            <td> @emp.Email  </td>
+
+                            <td>@emp.Department</td>
+                            <td>@emp.Position</td>
+                            <td>@emp.HireDate.ToString("MMM dd, yyyy")</td>
+
+                            <td class="text-center">
+
+                                <!-- View (Everyone can see) -->
+                                <a href="/Employee/Details/@emp.Id"
+                                   class="btn btn-sm btn-outline-info me-1">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+
+                                <!-- Edit -->
+                                @if (userRole.ToLower() == "admin" || userRole.ToLower() == "superadmin" ||
+                                                            EmployeeId == emp.Id)
+                                {
+                                    <a href="/Employee/Edit/@emp.Id"
+                                       class="btn btn-sm btn-outline-warning me-1">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                }
+
+                                <!-- Delete (Only Admin & SuperAdmin) -->
+                                @if (userRole.ToLower() == "admin" || userRole.ToLower() == "superadmin")
+                                {
+                                    <button class="btn btn-sm btn-outline-danger delete-btn"
+                                            data-id="@emp.Id"
+                                            data-name="@emp.FullName">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                }
+
+                            </td>
+                        </tr>
+
+                        serialNo++;
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Delete Employee</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    Are you sure you want to delete <strong id="deleteEmployeeName"></strong>?
+                </div>
+                <div class="modal-footer">
+                    <form id="deleteForm" method="post">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+         $('.delete-btn').click(function () {
+            const id = $(this).data('id');
+            const name = $(this).data('name');
+
+            $('#deleteEmployeeName').text(name);
+            $('#deleteForm').attr('action', '/Employee/DeleteEmployee/' + id);
+
+            const modalElement = document.getElementById('deleteModal');
+            const modal = new bootstrap.Modal(modalElement);
+            modal.show();
+        });
+    </script>
+}

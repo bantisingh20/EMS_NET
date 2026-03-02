@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="API/API.csproj" />
+  <Project Path="EMS_MVC/EMS_MVC.csproj" Id="ee07ea0b-7106-42c3-aba9-9a39842e12ac" />
+</Solution>

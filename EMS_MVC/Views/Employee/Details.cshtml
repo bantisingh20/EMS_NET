@@ -1,0 +1,81 @@
+﻿@model EMS_MVC.Models.EmployeeViewModel
+@{
+    ViewData["Title"] = "Employee Details";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <!-- Page Title -->
+            <div class="d-flex align-items-center mb-3">
+                <a href="/Employee/ListEmployee" class="btn btn-outline-secondary btn-sm me-2">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <h4 class="mb-0">Employee Details</h4>
+            </div>
+
+            <!-- Card -->
+            <div class="card shadow-sm">
+
+                <!-- Card Header -->
+                <div class="card-header">
+                    <h5 class="mb-0">@Model.FullName</h5>
+                    <small class="text-muted">@Model.Position | @Model.Department</small>
+                </div>
+
+                <!-- Card Body -->
+                <div class="card-body">
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Email:</strong>
+                            <div>@Model.Email</div>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Phone:</strong>
+                            <div>@(Model.Phone ?? "N/A")</div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Department:</strong>
+                            <div>@Model.Department</div>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Position:</strong>
+                            <div>@Model.Position</div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Role:</strong>
+                            <div>@Model.Role</div>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Hire Date:</strong>
+                            <div>@Model.HireDate.ToString("MMMM dd, yyyy")</div>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="mt-4">
+                        <a href="/Employee/Edit/@Model.Id"
+                           class="btn btn-primary">
+                            Edit
+                        </a>
+
+                        <a href="/Employee/ListEmployee"
+                           class="btn btn-secondary ms-2">
+                            Back to List
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
